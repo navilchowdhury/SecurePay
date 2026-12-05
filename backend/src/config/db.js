@@ -36,4 +36,7 @@ mongoose.connection.on('error', (err) => {
   console.error('MongoDB connection error:', err.message);
 });
 
+mongoose.connection.on('disconnected', () => {
+  connectionPromise = null;
+});
 module.exports = { connectDatabase };
